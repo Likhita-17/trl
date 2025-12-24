@@ -514,6 +514,11 @@ class SFTTrainer(BaseTrainer):
             - A [`~transformers.PreTrainedModel`] object. Only causal language models are supported.
             If you're training a model with an MoE architecture and want to include the load balancing/auxiliary loss
             as a part of the final loss, remember to set the `output_router_logits` config of the model to `True`.
+             Note:
+                Passing a model identifier (`str`) is the recommended usage. In this case, model loading, device placement, and distributed
+                training are handled internally via Accelerate.
+                Passing an instantiated model (e.g. a `PreTrainedModel`) is considered advanced usage, and users are expected to manage
+                device placement and distributed setup themselves.
         args ([`SFTConfig`], *optional*):
             Configuration for this trainer. If `None`, a default configuration is used.
         data_collator ([`~transformers.DataCollator`], *optional*):
